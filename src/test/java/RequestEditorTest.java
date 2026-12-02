@@ -1,3 +1,4 @@
+import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
@@ -33,6 +34,7 @@ public class RequestEditorTest {
         readsBackEditedPostMethodAndUrl();
         exposesStandardSwingComponents();
         supportsSetUrlNullAsEmpty();
+        clearUrlButtonClearsUrlAndKeepsMethod();
     }
 
     /** Runs {@code action} on the Event Dispatch Thread and rethrows failures. */
@@ -129,6 +131,31 @@ public class RequestEditorTest {
         assertEquals("", url.get(), "null url treated as empty");
         passed++;
         System.out.println("PASS supportsSetUrlNullAsEmpty");
+    }
+
+    private void clearUrlButtonClearsUrlAndKeepsMethod() throws Exception {
+        AtomicReference<RequestEditor> holder = new AtomicReference<>();
+        onEdt(() -> holder.set(new RequestEditor()));
+        RequestEditor editor = holder.get();
+
+        AtomicReference<String> method = new AtomicReference<>();
+        AtomicReference<String> url = new AtomicReference<>();
+        onEdt(() -> {
+            editor.setMethod("POST");
+            editor.setUrl("https://example.com/keep-me");
+
+            // Click the real Clear URL button.
+            JButton clearButton = editor.getClearUrlButton();
+            clearButton.doClick();
+
+            method.set(editor.getMethod());
+            url.set(editor.getUrl());
+        });
+
+        assertEquals("", url.get(), "url cleared by button click");
+        assertEquals("POST", method.get(), "method kept after clearing url");
+        passed++;
+        System.out.println("PASS clearUrlButtonClearsUrlAndKeepsMethod");
     }
 
     @SuppressWarnings("unchecked")

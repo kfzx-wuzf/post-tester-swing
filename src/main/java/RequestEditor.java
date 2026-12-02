@@ -1,4 +1,5 @@
 import javax.swing.BorderFactory;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -22,6 +23,7 @@ public class RequestEditor extends JPanel {
 
     private final JComboBox<String> methodSelector;
     private final JTextField urlField;
+    private final JButton clearUrlButton;
 
     public RequestEditor() {
         super(new BorderLayout(8, 8));
@@ -58,6 +60,17 @@ public class RequestEditor extends JPanel {
         constraints.weightx = 1.0;
         form.add(urlField, constraints);
 
+        clearUrlButton = new JButton("Clear URL");
+        clearUrlButton.setName("clearUrlButton");
+        clearUrlButton.addActionListener(event -> urlField.setText(DEFAULT_URL));
+
+        constraints.gridx = 1;
+        constraints.gridy = 2;
+        constraints.fill = GridBagConstraints.NONE;
+        constraints.weightx = 0.0;
+        constraints.anchor = GridBagConstraints.EAST;
+        form.add(clearUrlButton, constraints);
+
         add(form, BorderLayout.CENTER);
     }
 
@@ -84,6 +97,16 @@ public class RequestEditor extends JPanel {
     /** Sets the URL text; a null value is treated as an empty URL. */
     public void setUrl(String url) {
         urlField.setText(url == null ? DEFAULT_URL : url);
+    }
+
+    /** Clears the URL field only; the selected request method is kept. */
+    public void clearUrl() {
+        urlField.setText(DEFAULT_URL);
+    }
+
+    /** Returns the Clear URL button so callers can trigger it directly. */
+    public JButton getClearUrlButton() {
+        return clearUrlButton;
     }
 
     private static boolean isValidMethod(String method) {
