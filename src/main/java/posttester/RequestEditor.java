@@ -3,6 +3,7 @@ package posttester;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -30,6 +31,12 @@ public final class RequestEditor extends JPanel {
         constraints.fill = GridBagConstraints.HORIZONTAL;
         constraints.weightx = 1.0;
         add(urlField, constraints);
+
+        JButton clearUrlButton = new JButton("Clear URL");
+        clearUrlButton.addActionListener(event -> urlField.setText(""));
+        constraints.fill = GridBagConstraints.NONE;
+        constraints.weightx = 0.0;
+        add(clearUrlButton, constraints);
     }
 
     public String getMethod() {

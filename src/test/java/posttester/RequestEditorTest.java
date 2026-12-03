@@ -1,6 +1,7 @@
 package posttester;
 
 import java.awt.Component;
+import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
@@ -32,6 +33,13 @@ public final class RequestEditorTest {
 
         assertEquals("POST", editor.getMethod(), "edited method");
         assertEquals(url, editor.getUrl(), "edited URL");
+
+        JButton clearUrlButton = findControl(editor, JButton.class);
+        assertEquals("Clear URL", clearUrlButton.getText(), "clear button label");
+        clearUrlButton.doClick(0);
+
+        assertEquals("", editor.getUrl(), "URL after clearing");
+        assertEquals("POST", editor.getMethod(), "method after clearing");
     }
 
     private static <T extends Component> T findControl(RequestEditor editor, Class<T> type) {
